@@ -45,6 +45,7 @@ import lUwais from "../../assets/clients/uwais-tea-house.webp";
 import lSanctum from "../../assets/clients/sanctum.webp";
 import lSare from "../../assets/clients/sare.webp";
 import lRamaya from "../../assets/clients/ramaya.webp";
+import lSamsaj from "../../assets/clients/samsaj-urdi.webp";
 
 /** Paste the Google Play link here and the "Get it on Google Play" buttons appear everywhere. */
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.lellall.lellall_b2b_mobile";
@@ -659,10 +660,13 @@ const CLIENTS: { n: string; k: string; img?: string }[] = [
   { n: "Sanctum", k: "Business & priority lounge", img: lSanctum },
   { n: "Saré by Sigma Homes", k: "Hospitality", img: lSare },
   { n: "Ramaya", k: "Beauty studio", img: lRamaya },
-  { n: "Samsaj Urdi", k: "Lounge" },
+  { n: "Samsaj Urdi", k: "Perfume brand", img: lSamsaj },
 ];
 const initials = (n: string) => n.replace(/^The\s+/i, "").split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
-const ClientGrid = styled.div`${wrap} display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; @media (max-width: 960px) { grid-template-columns: repeat(3, 1fr); } @media (max-width: 640px) { grid-template-columns: repeat(2, 1fr); gap: 12px; }`;
+const ClientGrid = styled.div`${wrap} display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+  > * { width: calc((100% - 48px) / 4); }
+  @media (max-width: 960px) { > * { width: calc((100% - 32px) / 3); } }
+  @media (max-width: 640px) { gap: 12px; > * { width: calc((100% - 12px) / 2); } }`;
 const ClientCard = styled.article<{ $o: boolean }>`
   background: ${c.card}; border: 1px solid ${c.line}; border-radius: 22px; padding: 26px 18px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; transition: translate .25s ease, box-shadow .25s ease;
   &:hover { translate: 0 -4px; box-shadow: 0 30px 50px -32px rgba(5,67,30,.45); }
@@ -930,7 +934,7 @@ const CompanyHome = () => {
       <Section id="clients" style={{ overflow: "hidden" }}>
         <Glow $c={c.orange} $s={380} $x="calc(100% - 240px)" $y="10%" $o={0.16} />
         <Inner style={{ position: "relative", zIndex: 1 }}>
-          <Head><Pill>Our clients</Pill><H2 style={{ marginTop: 18 }}>Businesses that run on <em>Lellall</em> every day.</H2><Lead>Restaurants, lounges and studios using Lellall for their orders, stock and staff.</Lead></Head>
+          <Head><Pill>Our clients</Pill><H2 style={{ marginTop: 18 }}>Businesses that run on <em>Lellall</em> every day.</H2><Lead>Restaurants, lounges, cafés and shops using Lellall for their orders, stock and staff.</Lead></Head>
         </Inner>
         <Clients />
       </Section>
