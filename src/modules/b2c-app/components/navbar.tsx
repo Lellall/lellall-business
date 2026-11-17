@@ -175,7 +175,7 @@ const Hamburger = styled.button`
   }
 `;
 
-export default function Navbar({ color = "white", background, boxShadow, width, padding, borderRadius }) {
+export default function Navbar({ color = "white", background, boxShadow, width, padding, borderRadius, hideShop = false }: any) {
   const [isOpen, setIsOpen] = useState(false);
   const [dropdown, setDropdown] = useState(null);
   const navigate = useNavigate();
@@ -189,7 +189,7 @@ export default function Navbar({ color = "white", background, boxShadow, width, 
   };
 
   const handleLogoClick = () => {
-    navigate("/shop");
+    navigate(hideShop ? "/" : "/shop");
     setIsOpen(false);
   };
 
@@ -213,7 +213,7 @@ export default function Navbar({ color = "white", background, boxShadow, width, 
       localStorage.removeItem("access_token");
       localStorage.removeItem("refresh_token");
       localStorage.removeItem("user");
-      navigate("/shop");
+      navigate(hideShop ? "/" : "/shop");
       toast.success("Logged out successfully!");
     } catch (error) {
       console.log(error, "error");
@@ -245,9 +245,11 @@ export default function Navbar({ color = "white", background, boxShadow, width, 
           width={width}
           borderRadius={borderRadius}
         >
-          <NavItem color={color}>
-            <a onClick={() => { navigate("/shop"); setIsOpen(false); }}>Shop</a>
-          </NavItem>
+          {!hideShop && (
+            <NavItem color={color}>
+              <a onClick={() => { navigate("/shop"); setIsOpen(false); }}>Shop</a>
+            </NavItem>
+          )}
           {/* <NavItem color={color}>
             <DropdownButton color={color} onClick={() => toggleDropdown("categories")} aria-expanded={dropdown === "categories"}>
               Categories <ChevronDown size={16} className="ml-1" />
@@ -270,9 +272,11 @@ export default function Navbar({ color = "white", background, boxShadow, width, 
               </DropdownMenu>
             )}
           </NavItem> */}
-          <NavItem color={color}>
-            <a onClick={handleCartClick}>Cart</a>
-          </NavItem>
+          {!hideShop && (
+            <NavItem color={color}>
+              <a onClick={handleCartClick}>Cart</a>
+            </NavItem>
+          )}
           <NavItem color={color}>
             <a onClick={() => { navigate("/about-us"); setIsOpen(false); }}>About Us</a>
           </NavItem>

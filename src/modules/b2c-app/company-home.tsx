@@ -975,7 +975,7 @@ const CompanyHome = () => {
         <Inner>
           <FootGrid>
             <div><Brand src={logo} alt="Lellall" /><p>Business management for restaurants, lounges and stores.</p>{play}</div>
-            <div><h4>Company</h4><ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li><li><a href="/shop">Shop</a></li></ul></div>
+            <div><h4>Company</h4><ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li></ul></div>
             <div><h4>Legal</h4><ul><li><a href="/terms">Terms and conditions</a></li><li><a href="/privacy-policy">Privacy policy</a></li></ul></div>
             <div><h4>Follow us</h4><ul>
               <li><a href="https://www.linkedin.com/company/l%C3%A9llall/about/" target="_blank" rel="noreferrer">LinkedIn</a></li>

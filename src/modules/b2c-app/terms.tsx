@@ -266,6 +266,7 @@ const TermsAndConditions = () => {
         <div>
             <HeroSection>
                 <Navbar
+                    hideShop
                     color="#000000"
                     background="white"
                     boxShadow="box-shadow: -1px 2px 5px -21px rgba(0,0,0,0.75);"
