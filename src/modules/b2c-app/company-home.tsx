@@ -29,6 +29,22 @@ import {
   X,
 } from "lucide-react";
 import logo from "../../../assets/Logo.svg";
+import l355 from "../../assets/clients/355.webp";
+import l355Marina from "../../assets/clients/355-marina.webp";
+import l355Ikeja from "../../assets/clients/355-ikeja.webp";
+import l355Labone from "../../assets/clients/355-labone.webp";
+import l355Abuja from "../../assets/clients/355-abuja.webp";
+import lAgege from "../../assets/clients/agege-burger.webp";
+import lBurgerHub from "../../assets/clients/burger-hub.webp";
+import lNo5ive from "../../assets/clients/no5ive.webp";
+import lDaBang from "../../assets/clients/da-bang-cafe.webp";
+import lDotCafe from "../../assets/clients/dot-cafe.webp";
+import lGossip from "../../assets/clients/gossip.webp";
+import lMullas from "../../assets/clients/mullas.webp";
+import lUwais from "../../assets/clients/uwais-tea-house.webp";
+import lSanctum from "../../assets/clients/sanctum.webp";
+import lSare from "../../assets/clients/sare.webp";
+import lRamaya from "../../assets/clients/ramaya.webp";
 
 /** Paste the Google Play link here and the "Get it on Google Play" buttons appear everywhere. */
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.lellall.lellall_b2b_mobile";
@@ -626,24 +642,36 @@ const Devices = () => {
 };
 
 /* ───────────────────────── clients ───────────────────────── */
-const CLIENTS = [
-  { n: "The Burger Hub", k: "Restaurant", s: "Feb 2026" },
-  { n: "355 Restaurant", k: "Restaurant", s: "Jun 2025" },
-  { n: "355 Labone", k: "Restaurant", s: "Feb 2026" },
-  { n: "No5ive Restaurant", k: "Restaurant", s: "May 2025" },
-  { n: "Samsaj Urdi", k: "Lounge", s: "Aug 2026" },
-  { n: "Gossip", k: "Restaurant", s: "Jun 2026" },
-  { n: "Ramaya Beauty Studio", k: "Beauty studio", s: "Sep 2026" },
+const CLIENTS: { n: string; k: string; img?: string }[] = [
+  { n: "355 Restaurant & Lounge", k: "Restaurant & lounge", img: l355 },
+  { n: "355 Marina", k: "Restaurant & lounge", img: l355Marina },
+  { n: "355 Ikeja", k: "Restaurant & lounge", img: l355Ikeja },
+  { n: "355 Labone", k: "Restaurant & lounge", img: l355Labone },
+  { n: "355 Steakhouse & Bar", k: "Abuja", img: l355Abuja },
+  { n: "Agege Burger", k: "Burger restaurant", img: lAgege },
+  { n: "Burger Hub", k: "Burger restaurant", img: lBurgerHub },
+  { n: "No.5ive", k: "Burger restaurant", img: lNo5ive },
+  { n: "Da Bang Café", k: "Shawarma, sandwiches and grills", img: lDaBang },
+  { n: "Dot Café", k: "Café", img: lDotCafe },
+  { n: "Gossip Kitchen & Bar", k: "Restaurant & bar", img: lGossip },
+  { n: "Mulla's Restaurant", k: "Restaurant", img: lMullas },
+  { n: "Uwais Tea House", k: "Tea house", img: lUwais },
+  { n: "Sanctum", k: "Business & priority lounge", img: lSanctum },
+  { n: "Saré by Sigma Homes", k: "Hospitality", img: lSare },
+  { n: "Ramaya", k: "Beauty studio", img: lRamaya },
+  { n: "Samsaj Urdi", k: "Lounge" },
 ];
 const initials = (n: string) => n.replace(/^The\s+/i, "").split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
-const ClientGrid = styled.div`${wrap} display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; @media (max-width: 960px) { grid-template-columns: repeat(2, 1fr); } @media (max-width: 520px) { grid-template-columns: 1fr; }`;
+const ClientGrid = styled.div`${wrap} display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; @media (max-width: 960px) { grid-template-columns: repeat(3, 1fr); } @media (max-width: 640px) { grid-template-columns: repeat(2, 1fr); gap: 12px; }`;
 const ClientCard = styled.article<{ $o: boolean }>`
-  background: ${c.card}; border: 1px solid ${c.line}; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px; transition: translate .25s ease, box-shadow .25s ease;
+  background: ${c.card}; border: 1px solid ${c.line}; border-radius: 22px; padding: 26px 18px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; transition: translate .25s ease, box-shadow .25s ease;
   &:hover { translate: 0 -4px; box-shadow: 0 30px 50px -32px rgba(5,67,30,.45); }
-  .m { width: 54px; height: 54px; border-radius: 17px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-family: ${sans}; font-weight: 600; font-size: 19px;
+  .m { width: clamp(92px, 11vw, 124px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; flex: none; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-family: ${sans}; font-weight: 600; font-size: 28px;
+    box-shadow: 0 0 0 4px #fff, 0 0 0 5px ${c.line}, 0 14px 26px -14px rgba(5,67,30,.5);
     background: ${({ $o }) => ($o ? `linear-gradient(135deg, ${c.orange}, #FF9A4D)` : `linear-gradient(135deg, ${c.forest}, ${c.green})`)}; }
-  h3 { font-family: ${sans}; font-weight: 600; font-size: 18px; margin: 0; letter-spacing: -0.01em; }
-  p { margin: 0; color: ${c.muted}; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .m img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  h3 { font-family: ${sans}; font-weight: 600; font-size: 16px; margin: 6px 0 0; letter-spacing: -0.01em; line-height: 1.25; }
+  p { margin: 0; color: ${c.muted}; font-size: 13px; line-height: 1.35; }
 `;
 const RClient = withReveal(ClientCard);
 const BigStat = styled.div`${wrap} display: flex; justify-content: center; margin-top: 44px;
@@ -655,9 +683,9 @@ const Clients = () => {
     <>
       <ClientGrid>{CLIENTS.map((cl, i) => (
         <RClient key={cl.n} i={i % 4} $o={i % 3 === 1}>
-          <span className="m" aria-hidden="true">{initials(cl.n)}</span>
+          <span className="m">{cl.img ? <img src={cl.img} alt={`${cl.n} logo`} loading="lazy" width={360} height={360} /> : <span aria-hidden="true">{initials(cl.n)}</span>}</span>
           <h3>{cl.n}</h3>
-          <p><span>{cl.k}</span><span>Since {cl.s}</span></p>
+          <p>{cl.k}</p>
         </RClient>
       ))}</ClientGrid>
       <BigStat ref={ref}><div><b><CountUp to={25000} suffix="+" start={seen} ms={2200} /></b><span>orders processed on Lellall, and counting</span></div></BigStat>
