@@ -794,13 +794,9 @@ const CompanyHome = () => {
     if (form.message.trim().length < 10) return setProblem("Please tell us a little more (at least 10 characters).");
     setProblem(""); setStatus("sending");
     try {
-      const body = { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() || undefined, message: form.message.trim() };
-      // Email to the Lellall inbox, and the saved record on the Lellall server. The form counts as sent if either one works.
-      const results = await Promise.allSettled([
-        axios.post("/.netlify/functions/inquiry", body),
-        axios.post("https://api-b2b-prod.lellall.com/inquiries", body),
-      ]);
-      if (results.every((r) => r.status === "rejected")) throw new Error("not sent");
+      await axios.post("https://api-b2b-prod.lellall.com/inquiries", {
+        name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() || undefined, message: form.message.trim(),
+      });
       setStatus("sent"); setForm({ name: "", email: "", phone: "", message: "" });
     } catch {
       setStatus("error");
