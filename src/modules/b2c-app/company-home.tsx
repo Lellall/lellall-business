@@ -35,6 +35,8 @@ import {
   MapPin,
   Zap,
   Layers,
+  SlidersHorizontal,
+  Play,
 } from "lucide-react";
 import logo from "../../../assets/Logo.svg";
 import l355 from "../../assets/clients/355.webp";
@@ -56,6 +58,11 @@ import lRamaya from "../../assets/clients/ramaya.webp";
 import lSamsaj from "../../assets/clients/samsaj-urdi.webp";
 import pMustapha from "../../assets/team/mustapha.webp";
 import pYahya from "../../assets/team/yahya.webp";
+import aOrder from "../../assets/app/order.webp";
+import aTrack from "../../assets/app/track.webp";
+import aSales from "../../assets/app/sales.webp";
+import aSettings from "../../assets/app/settings.webp";
+import aTrio from "../../assets/app/trio.webp";
 
 /** Paste the Google Play link here and the "Get it on Google Play" buttons appear everywhere. */
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.lellall.lellall_b2b_mobile";
@@ -768,6 +775,117 @@ const faqs = [
 ];
 const included = ["Orders, tables and a fast POS", "Inventory and low-stock alerts", "Staff, attendance and payroll", "Receipts that carry your details", "Daily, weekly and monthly reports", "Staff roles and access control", "Setup and training with you", "Support when you need it"];
 
+/* ───────────────────────── mobile app showcase + video ───────────────────────── */
+const YT_ID = "1X9OgJ1JtHI";
+const APP_STEPS = [
+  { t: "Take orders in a few taps", d: "Pick dishes by category and send the order straight to the kitchen.", img: aOrder, i: <ShoppingCart size={19} /> },
+  { t: "Every order, tracked", d: "Filter by status and see totals, VAT and how each order was paid.", img: aTrack, i: <Receipt size={19} /> },
+  { t: "Your sales at a glance", d: "Weekly, monthly and all-time sales, with a month-by-month breakdown.", img: aSales, i: <BarChart3 size={19} /> },
+  { t: "Your prices, your rules", d: "Set VAT, service fee and currency for your business.", img: aSettings, i: <SlidersHorizontal size={19} /> },
+];
+const AppGrid = styled.div`${wrap} display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+  @media (max-width: 900px) { grid-template-columns: 1fr; gap: 30px; > :last-child { order: -1; } }`;
+const FeatureTabs = styled.div`display: flex; flex-direction: column; gap: 12px;`;
+const StepBtn = styled.button<{ $on: boolean }>`
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: start; text-align: left; cursor: pointer; font: inherit;
+  padding: 18px 20px; border-radius: 20px; border: 1px solid ${({ $on }) => ($on ? "transparent" : c.line)};
+  background: ${({ $on }) => ($on ? "#fff" : "transparent")}; box-shadow: ${({ $on }) => ($on ? "0 24px 44px -28px rgba(5,67,30,.5)" : "none")};
+  transition: background .3s ease, box-shadow .3s ease, border-color .3s ease;
+  &:hover { background: #fff; }
+  i { display: inline-flex; width: 46px; height: 46px; border-radius: 14px; align-items: center; justify-content: center; font-style: normal; transition: background .3s ease, color .3s ease;
+    background: ${({ $on }) => ($on ? `linear-gradient(135deg, ${c.forest}, ${c.green})` : c.mint)}; color: ${({ $on }) => ($on ? "#fff" : c.green)}; }
+  b { display: block; font-family: ${sans}; font-weight: 600; font-size: 18px; color: ${c.ink}; letter-spacing: -0.01em; }
+  span { display: block; color: ${c.muted}; font-size: 15px; line-height: 1.6; margin-top: 4px; }
+  .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: linear-gradient(90deg, ${c.green}, ${c.orange}); }
+  .bar.go { animation: fill var(--ms) linear forwards; }
+`;
+const Stage = styled.div`
+  position: relative; height: 620px; display: flex; align-items: center; justify-content: center;
+  @media (max-width: 900px) { height: 500px; } @media (max-width: 520px) { height: 440px; }
+  .halo { position: absolute; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle, rgba(14,93,55,.22), transparent 65%); }
+  .ring { position: absolute; width: 470px; height: 470px; border-radius: 50%; border: 1.5px dashed rgba(240,109,6,.35); animation: spin 50s linear infinite; }
+  @media (max-width: 520px) { .halo { width: 320px; height: 320px; } .ring { width: 340px; height: 340px; } }
+  img { position: absolute; height: 100%; width: auto; max-width: 100%; object-fit: contain; opacity: 0; transform: translateY(22px) scale(.96); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  img.on { opacity: 1; transform: none; }
+`;
+const PlayNote = styled.div`margin-top: 22px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  small { color: ${c.muted}; font-weight: 700; font-size: 13.5px; max-width: 230px; line-height: 1.45; }`;
+const VideoCard = styled.div`${wrap} margin-top: 90px;
+  > div { position: relative; overflow: hidden; border-radius: 32px; padding: 44px; color: #fff; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: center;
+    background: radial-gradient(110% 130% at 0% 100%, rgba(240,109,6,.35), transparent 55%), linear-gradient(135deg, ${c.ink}, ${c.forest});
+    @media (max-width: 900px) { grid-template-columns: 1fr; padding: 28px 20px; gap: 24px; } }
+  h3 { font-family: ${sans}; font-weight: 600; font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -0.03em; line-height: 1.08; margin: 16px 0 12px; }
+  h3 em { font-style: normal; color: #FFB574; }
+  p { margin: 0; color: rgba(255,255,255,.8); font-size: 16.5px; line-height: 1.7; }
+  .trio { width: 100%; max-width: 360px; margin-top: 18px; filter: drop-shadow(0 26px 30px rgba(0,0,0,.35)); @media (max-width: 900px) { display: none; } }
+`;
+const Player = styled.div`
+  position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 40px 70px -30px rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.12);
+  iframe, img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  button { position: absolute; inset: 0; border: 0; padding: 0; cursor: pointer; background: transparent; }
+  button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,28,0) 40%, rgba(11,31,28,.55)); }
+  .pb { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; width: 84px; height: 84px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: ${c.orange}; color: #fff; box-shadow: 0 0 0 10px rgba(240,109,6,.25); animation: pulseRing 1.8s ease-out infinite; transition: scale .2s ease; }
+  button:hover .pb { scale: 1.08; }
+  .lbl { position: absolute; z-index: 2; left: 20px; bottom: 16px; font-weight: 800; font-size: 14px; color: #fff; }
+`;
+const AppShow = ({ play }: { play: React.ReactNode }) => {
+  const [k, setK] = useState(0);
+  const [hold, setHold] = useState(false);
+  const [video, setVideo] = useState(false);
+  const ms = 4800;
+  useEffect(() => {
+    if (hold || reduced()) return;
+    const id = setTimeout(() => setK((x) => (x + 1) % APP_STEPS.length), ms);
+    return () => clearTimeout(id);
+  }, [k, hold]);
+  return (
+    <Section id="app" style={{ background: "#fff", overflow: "hidden" }}>
+      <Glow $c={c.green} $s={460} $x="calc(100% - 300px)" $y="18%" $o={0.12} />
+      <Inner style={{ position: "relative", zIndex: 1 }}>
+        <Head><Pill><Smartphone size={15} /> The Lellall app</Pill><H2 style={{ marginTop: 18 }}>Your business, <em>in your pocket.</em></H2><Lead>Orders, sales and stock together in one app, for owners and their staff.</Lead></Head>
+      </Inner>
+      <AppGrid style={{ position: "relative", zIndex: 1 }}>
+        <div onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+          <FeatureTabs role="tablist" aria-label="App features">
+            {APP_STEPS.map((st, j) => (
+              <StepBtn key={st.t} role="tab" aria-selected={j === k} $on={j === k} onClick={() => setK(j)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
+                <i>{st.i}</i><div><b>{st.t}</b><span>{st.d}</span></div>
+                <em className={`bar ${j === k && !hold ? "go" : ""}`} key={j === k ? `on-${k}` : "off"} style={{ "--ms": `${ms}ms` } as React.CSSProperties} />
+              </StepBtn>
+            ))}
+          </FeatureTabs>
+          {play && <PlayNote>{play}<small>For business owners and their staff. Customers do not need the app.</small></PlayNote>}
+        </div>
+        <Stage aria-live="polite">
+          <span className="halo" aria-hidden="true" /><span className="ring" aria-hidden="true" />
+          {APP_STEPS.map((st, j) => <img key={st.t} src={st.img} alt={j === k ? `Lellall app: ${st.t}` : ""} className={j === k ? "on" : ""} loading="lazy" />)}
+        </Stage>
+      </AppGrid>
+
+      <VideoCard><div>
+        <div>
+          <Pill style={{ background: "rgba(255,255,255,.12)", borderColor: "rgba(255,255,255,.2)", color: "#fff" }}><Play size={14} /> Watch</Pill>
+          <h3>From the table <em>to the numbers.</em></h3>
+          <p>See how an order moves through Lellall, from the first tap to the sales report.</p>
+          <img className="trio" src={aTrio} alt="" loading="lazy" />
+        </div>
+        <Player>
+          {video ? (
+            <iframe src={`https://www.youtube-nocookie.com/embed/${YT_ID}?autoplay=1&rel=0&modestbranding=1&playsinline=1`} title="Lellall app tour" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+          ) : (
+            <button onClick={() => setVideo(true)} aria-label="Play the Lellall app video">
+              <img src={`https://i.ytimg.com/vi/${YT_ID}/maxresdefault.jpg`} alt="" loading="lazy" />
+              <span className="pb"><Play size={34} fill="#fff" /></span>
+              <span className="lbl">Watch the app tour</span>
+            </button>
+          )}
+        </Player>
+      </div></VideoCard>
+    </Section>
+  );
+};
+
 /* ───────────────────────── team page ───────────────────────── */
 const FOUNDERS = [
   {
@@ -1112,6 +1230,8 @@ const CompanyHome = ({ page = "home" }: { page?: "home" | "team" }) => {
           <Devices />
         </Inner>
       </Section>
+
+      <AppShow play={play} />
 
       <Section>
         <Inner><Head><Pill>Who it is for</Pill><H2 style={{ marginTop: 18 }}>One system, built around <em>your kind of business.</em></H2></Head></Inner>
