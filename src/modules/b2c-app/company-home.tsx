@@ -63,6 +63,7 @@ import aTrack from "../../assets/app/track.webp";
 import aSales from "../../assets/app/sales.webp";
 import aSettings from "../../assets/app/settings.webp";
 import aTrio from "../../assets/app/trio.webp";
+import aHome from "../../assets/app/home.webp";
 
 /** Paste the Google Play link here and the "Get it on Google Play" buttons appear everywhere. */
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.lellall.lellall_b2b_mobile";
@@ -822,12 +823,19 @@ const VideoCard = styled.div`${wrap} margin-top: 90px;
 const Player = styled.div`
   position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 40px 70px -30px rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.12);
   iframe, img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
-  button { position: absolute; inset: 0; border: 0; padding: 0; cursor: pointer; background: transparent; }
-  button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,28,0) 40%, rgba(11,31,28,.55)); }
-  .pb { position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%; width: 84px; height: 84px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    background: ${c.orange}; color: #fff; box-shadow: 0 0 0 10px rgba(240,109,6,.25); animation: pulseRing 1.8s ease-out infinite; transition: scale .2s ease; }
-  button:hover .pb { scale: 1.08; }
-  .lbl { position: absolute; z-index: 2; left: 20px; bottom: 16px; font-weight: 800; font-size: 14px; color: #fff; }
+  button { position: absolute; inset: 0; border: 0; padding: 0; cursor: pointer; background: radial-gradient(circle at 70% 40%, #FFFFFF 0%, #F3F6F4 50%, #E6ECE8 100%); text-align: left; }
+  .poster { position: absolute; inset: 0; display: grid; grid-template-columns: 1.15fr .85fr; grid-template-rows: 100%; align-items: center; padding-left: 7%; overflow: hidden; }
+  .poster > * { min-height: 0; min-width: 0; }
+  .txt b { display: block; font-family: ${sans}; font-weight: 700; color: ${c.ink}; font-size: clamp(19px, 2.7vw, 36px); line-height: 1.06; letter-spacing: -0.03em; }
+  .txt b em { font-style: normal; color: #0FA35E; }
+  .txt > span { display: block; color: ${c.muted}; font-weight: 700; font-size: clamp(11px, 1.15vw, 15px); margin-top: 8px; }
+  .txt .cta { display: inline-flex; align-items: center; gap: 12px; margin-top: clamp(12px, 2.2vw, 26px); color: ${c.ink}; font-weight: 800; font-size: clamp(12px, 1.2vw, 15px); }
+  .cta i { display: inline-flex; align-items: center; justify-content: center; width: clamp(40px, 4.6vw, 60px); height: clamp(40px, 4.6vw, 60px); border-radius: 50%; background: ${c.orange}; color: #fff;
+    animation: pulseRing 1.8s ease-out infinite; transition: scale .2s ease; }
+  button:hover .cta i { scale: 1.08; }
+  img.ph { position: static; inset: auto; width: auto; height: 128%; max-width: 100%; justify-self: center; align-self: start; margin-top: 9%; object-fit: contain;
+    filter: drop-shadow(0 24px 30px rgba(11,31,28,.25)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  button:hover img.ph { transform: translateY(-6px); }
 `;
 const AppShow = ({ play }: { play: React.ReactNode }) => {
   const [k, setK] = useState(0);
@@ -875,9 +883,14 @@ const AppShow = ({ play }: { play: React.ReactNode }) => {
             <iframe src={`https://www.youtube-nocookie.com/embed/${YT_ID}?autoplay=1&rel=0&modestbranding=1&playsinline=1`} title="Lellall app tour" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
           ) : (
             <button onClick={() => setVideo(true)} aria-label="Play the Lellall app video">
-              <img src={`https://i.ytimg.com/vi/${YT_ID}/maxresdefault.jpg`} alt="" loading="lazy" />
-              <span className="pb"><Play size={34} fill="#fff" /></span>
-              <span className="lbl">Watch the app tour</span>
+              <span className="poster">
+                <span className="txt">
+                  <b>Run your <em>restaurant</em> from your phone</b>
+                  <span>Orders, sales and stock, together in one app.</span>
+                  <span className="cta"><i><Play size={22} fill="#fff" /></i>Watch the app tour</span>
+                </span>
+                <img className="ph" src={aHome} alt="" loading="lazy" />
+              </span>
             </button>
           )}
         </Player>
