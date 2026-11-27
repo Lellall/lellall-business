@@ -787,11 +787,12 @@ const FOUNDERS = [
     r: "Co-Founder & CTO",
     img: pYahya,
     tone: "green" as const,
-    badges: [{ i: <Code2 size={16} />, t: "Builds the product" }, { i: <Layers size={16} />, t: "Web, mobile and POS" }],
-    tags: ["Product", "Engineering", "Design", "POS devices"],
+    badges: [{ i: <Code2 size={16} />, t: "Architect of the platform" }, { i: <Layers size={16} />, t: "Web, mobile and POS" }],
+    tags: ["Full-stack engineering", "Product design", "Mobile and POS", "Cloud and APIs", "Systems that scale"],
     story: [
-      "Yahya is a full-stack developer who designs and builds the technology behind Lellall: the web app, the mobile app, the POS devices and the servers that keep them all in sync.",
-      "Yahya cares about software that feels simple at a busy counter, so a new staff member can take an order on day one. From receipts that print right to reports that load on a weak connection, every part of Lellall is built to keep working when the business is at its busiest.",
+      "Yahya is the engineer behind everything Lellall runs on. A full-stack developer and product builder, Yahya designs and ships the whole platform end to end: the web app, the mobile app on Google Play, the POS devices on the counter and the servers that keep every branch in sync in real time.",
+      "Hand Yahya a messy, real-world problem, like a lounge with members and bottle storage, a restaurant across several branches or a store printing receipts all day, and it comes back as a clean, fast screen a new staff member can use on day one. Reports that load on a weak connection. Receipts that print right the first time. Software that keeps going when the business is at its busiest.",
+      "If it runs on Lellall, Yahya built it.",
     ],
   },
 ];
@@ -814,8 +815,6 @@ const FRow = styled.div<{ $flip: boolean }>`
 `;
 const Portrait = styled.div<{ $tone: "orange" | "green" }>`
   position: relative; width: min(400px, 82vw); aspect-ratio: 1; margin: 0 auto;
-  .num { position: absolute; top: -34px; ${({ $tone }) => ($tone === "orange" ? "left: -18px;" : "right: -18px;")} font-family: ${sans}; font-weight: 700; font-size: 120px; line-height: 1;
-    color: transparent; -webkit-text-stroke: 1.5px ${({ $tone }) => ($tone === "orange" ? "rgba(240,109,6,.35)" : "rgba(14,93,55,.3)")}; z-index: 0; user-select: none; }
   .orbit { position: absolute; inset: 0; border-radius: 50%; z-index: 1;
     background: conic-gradient(from 0deg, ${({ $tone }) => ($tone === "orange" ? `${c.orange}, #FFC48F, ${c.green}, ${c.orange}` : `${c.green}, #9ADCB6, ${c.orange}, ${c.green}`)});
     animation: spin 14s linear infinite; }
@@ -829,7 +828,7 @@ const Portrait = styled.div<{ $tone: "orange" | "green" }>`
   .bd i { display: inline-flex; width: 30px; height: 30px; border-radius: 10px; align-items: center; justify-content: center; color: #fff; font-style: normal;
     background: ${({ $tone }) => ($tone === "orange" ? `linear-gradient(135deg, ${c.orange}, #FF9A4D)` : `linear-gradient(135deg, ${c.forest}, ${c.green})`)}; }
   .bd.a { top: 14%; left: -8%; } .bd.b { bottom: 12%; right: -8%; animation-delay: -2.5s; }
-  @media (max-width: 520px) { .bd.a { left: -2%; } .bd.b { right: -2%; } .num { font-size: 84px; top: -26px; } .bd { font-size: 12px; padding: 8px 10px; } }
+  @media (max-width: 520px) { .bd.a { left: -2%; } .bd.b { right: -2%; } .bd { font-size: 12px; padding: 8px 10px; } }
 `;
 const Story = styled.div<{ $tone: "orange" | "green" }>`
   .role { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-weight: 800; font-size: 13px;
@@ -839,6 +838,7 @@ const Story = styled.div<{ $tone: "orange" | "green" }>`
   p { color: ${c.muted}; font-size: 17px; line-height: 1.8; margin: 0 0 14px; }
   p:first-of-type::first-letter { float: left; font-family: ${sans}; font-weight: 700; font-size: 58px; line-height: .9; margin: 6px 10px 0 0;
     color: ${({ $tone }) => ($tone === "orange" ? c.orange : c.green)}; }
+  p.punch { color: ${c.ink}; font-family: ${sans}; font-weight: 600; font-size: 21px; letter-spacing: -0.01em; margin-top: 6px; }
   ul { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
   li { padding: 8px 14px; border-radius: 12px; background: #fff; border: 1px solid ${c.line}; font-weight: 700; font-size: 13.5px; color: ${c.ink}; transition: translate .2s ease, border-color .2s ease; }
   li:hover { translate: 0 -2px; border-color: ${({ $tone }) => ($tone === "orange" ? c.orange : c.green)}; }
@@ -897,7 +897,6 @@ const Team = () => {
       {FOUNDERS.map((f, i) => (
         <FRow key={f.n} $flip={i % 2 === 1}>
           <RPortrait $tone={f.tone} i={0}>
-            <span className="num" aria-hidden="true">0{i + 1}</span>
             <span className="dash" aria-hidden="true" />
             <span className="orbit" aria-hidden="true" />
             <span className="ph"><img src={f.img} alt={f.n} width={360} height={360} /></span>
@@ -907,7 +906,7 @@ const Team = () => {
           <RStory $tone={f.tone} i={1}>
             <span className="role">{f.tone === "orange" ? <Target size={15} /> : <Zap size={15} />}{f.r}</span>
             <h2>{f.n.split(" ")[0]} <span>{f.n.split(" ").slice(1).join(" ")}</span></h2>
-            {f.story.map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
+            {f.story.map((t) => <p key={t.slice(0, 24)} className={t.length < 60 ? "punch" : undefined}>{t}</p>)}
             <ul>{f.tags.map((t) => <li key={t}>{t}</li>)}</ul>
           </RStory>
         </FRow>
