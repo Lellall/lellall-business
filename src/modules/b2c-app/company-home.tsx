@@ -763,6 +763,9 @@ const CompanyHome = () => {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [problem, setProblem] = useState("");
+  // Spam guards: a hidden field only bots fill, and the time the form has been open.
+  const [trap, setTrap] = useState("");
+  const openedAt = useRef(Date.now());
 
   const heroRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -794,8 +797,10 @@ const CompanyHome = () => {
     if (form.message.trim().length < 10) return setProblem("Please tell us a little more (at least 10 characters).");
     setProblem(""); setStatus("sending");
     try {
+      if (trap.trim()) { setStatus("sent"); setForm({ name: "", email: "", phone: "", message: "" }); return; }
       await axios.post("https://api-b2b-prod.lellall.com/inquiries", {
         name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() || undefined, message: form.message.trim(),
+        website: trap || undefined, elapsedMs: Math.max(0, Math.round(Date.now() - openedAt.current)),
       });
       setStatus("sent"); setForm({ name: "", email: "", phone: "", message: "" });
     } catch {
@@ -966,6 +971,9 @@ const CompanyHome = () => {
               <label>Email<input type="email" value={form.email} onChange={set("email")} placeholder="you@business.com" autoComplete="email" /></label>
             </div>
             <label>Phone (optional)<input value={form.phone} onChange={set("phone")} placeholder="Your phone number" autoComplete="tel" /></label>
+            <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", top: "auto", width: 1, height: 1, overflow: "hidden" }}>
+              <label>Website<input name="website" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></label>
+            </div>
             <label>How can we help?<textarea rows={5} value={form.message} onChange={set("message")} placeholder="Tell us about your business" /></label>
             {problem && <Msg $err>{problem}</Msg>}
             {status === "sent" && <Msg>Thank you! We have your message and will get back to you shortly.</Msg>}
