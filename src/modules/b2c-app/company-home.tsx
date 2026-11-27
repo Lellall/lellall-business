@@ -27,6 +27,14 @@ import {
   Wallet,
   Wine,
   X,
+  Briefcase,
+  Code2,
+  Handshake,
+  Target,
+  Quote as QuoteIcon,
+  MapPin,
+  Zap,
+  Layers,
 } from "lucide-react";
 import logo from "../../../assets/Logo.svg";
 import l355 from "../../assets/clients/355.webp";
@@ -88,6 +96,8 @@ const Global = createGlobalStyle`
   @keyframes slideIn { from { opacity: 0; transform: translateY(-14px); background: #DDF1E6; } to { opacity: 1; transform: none; } }
   @keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.07); } 100% { transform: scale(1); } }
   @keyframes fill { from { width: 0; } to { width: 100%; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(240,109,6,.45); } 100% { box-shadow: 0 0 0 12px rgba(240,109,6,0); } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -764,6 +774,9 @@ const FOUNDERS = [
     n: "Mustapha Muhammad",
     r: "Co-Founder & CEO",
     img: pMustapha,
+    tone: "orange" as const,
+    badges: [{ i: <Briefcase size={16} />, t: "Leads the company" }, { i: <Handshake size={16} />, t: "Close to every client" }],
+    tags: ["Strategy", "Operations", "Client success", "Digital transformation"],
     story: [
       "Mustapha is a tech entrepreneur and business strategist with a degree in Computer Science, whose work has always sat where technology meets day-to-day operations: helping businesses swap notebooks, guesswork and late-night counting for clear, simple processes.",
       "At Lellall, Mustapha leads the company and stays close to our clients, from the first demo to the day a new branch goes live, making sure every feature we build answers a real problem that a restaurant, lounge or store owner faces.",
@@ -773,48 +786,160 @@ const FOUNDERS = [
     n: "Yahya Ahmad",
     r: "Co-Founder & CTO",
     img: pYahya,
+    tone: "green" as const,
+    badges: [{ i: <Code2 size={16} />, t: "Builds the product" }, { i: <Layers size={16} />, t: "Web, mobile and POS" }],
+    tags: ["Product", "Engineering", "Design", "POS devices"],
     story: [
       "Yahya is a full-stack developer who designs and builds the technology behind Lellall: the web app, the mobile app, the POS devices and the servers that keep them all in sync.",
       "Yahya cares about software that feels simple at a busy counter, so a new staff member can take an order on day one. From receipts that print right to reports that load on a weak connection, every part of Lellall is built to keep working when the business is at its busiest.",
     ],
   },
 ];
-const FounderGrid = styled.div`${wrap} display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; @media (max-width: 860px) { grid-template-columns: 1fr; }`;
-const FounderCardBox = styled.article`
-  background: ${c.card}; border: 1px solid ${c.line}; border-radius: 28px; padding: 34px 32px 32px; display: flex; flex-direction: column; align-items: center; text-align: center;
-  box-shadow: 0 30px 60px -44px rgba(5,67,30,.45);
-  .ph { width: 168px; height: 168px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 6px #fff, 0 0 0 7px ${c.line}, 0 22px 40px -22px rgba(5,67,30,.6); background: ${c.mint}; }
-  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  h3 { font-family: ${sans}; font-weight: 600; font-size: 24px; letter-spacing: -0.02em; margin: 24px 0 6px; }
-  .role { display: inline-flex; padding: 6px 14px; border-radius: 999px; background: ${c.orangeSoft}; color: #B24E00; font-weight: 800; font-size: 13px; margin-bottom: 18px; }
-  p { color: ${c.muted}; font-size: 16px; line-height: 1.75; margin: 0 0 12px; text-align: left; }
-  @media (max-width: 520px) { padding: 28px 20px 24px; .ph { width: 136px; height: 136px; } }
+
+/* hero: two founders' faces, overlapping, with a slow orbit */
+const Faces = styled.div`
+  display: inline-flex; align-items: center; gap: 14px; padding: 8px 18px 8px 8px; border-radius: 999px; margin-top: 6px;
+  background: rgba(255,255,255,.85); border: 1px solid ${c.line}; box-shadow: 0 16px 34px -22px rgba(11,31,28,.45);
+  .st { display: flex; } .st img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; }
+  .st img + img { margin-left: -14px; }
+  b { display: block; font-family: ${sans}; font-weight: 600; font-size: 14.5px; color: ${c.ink}; text-align: left; }
+  small { display: flex; align-items: center; gap: 5px; color: ${c.muted}; font-weight: 700; font-size: 12.5px; svg { color: ${c.orange}; } }
 `;
-const RFounder = withReveal(FounderCardBox);
-const Mission = styled.div`${wrap} margin-top: 26px;
-  > div { border-radius: 28px; padding: 40px 36px; background: linear-gradient(135deg, ${c.forest}, ${c.green}); color: #fff; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 28px; align-items: center;
-    @media (max-width: 860px) { grid-template-columns: 1fr; padding: 30px 24px; } }
-  h3 { font-family: ${sans}; font-weight: 600; font-size: clamp(26px, 3.4vw, 36px); letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
-  p { margin: 0; color: rgba(255,255,255,.86); font-size: 17px; line-height: 1.75; }
+
+/* founder row: big portrait on one side, story on the other, sides swap */
+const FRow = styled.div<{ $flip: boolean }>`
+  ${wrap} display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 70px; align-items: center; margin-bottom: 110px;
+  ${({ $flip }) => $flip && css` > :first-child { order: 2; } `}
+  @media (max-width: 900px) { grid-template-columns: 1fr; gap: 40px; margin-bottom: 80px; > :first-child { order: 0; } }
 `;
-const Team = () => (
-  <Section id="team" style={{ paddingTop: 40 }}>
-    <FounderGrid>
+const Portrait = styled.div<{ $tone: "orange" | "green" }>`
+  position: relative; width: min(400px, 82vw); aspect-ratio: 1; margin: 0 auto;
+  .num { position: absolute; top: -34px; ${({ $tone }) => ($tone === "orange" ? "left: -18px;" : "right: -18px;")} font-family: ${sans}; font-weight: 700; font-size: 120px; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1.5px ${({ $tone }) => ($tone === "orange" ? "rgba(240,109,6,.35)" : "rgba(14,93,55,.3)")}; z-index: 0; user-select: none; }
+  .orbit { position: absolute; inset: 0; border-radius: 50%; z-index: 1;
+    background: conic-gradient(from 0deg, ${({ $tone }) => ($tone === "orange" ? `${c.orange}, #FFC48F, ${c.green}, ${c.orange}` : `${c.green}, #9ADCB6, ${c.orange}, ${c.green}`)});
+    animation: spin 14s linear infinite; }
+  .orbit::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: ${c.bg}; }
+  .dash { position: absolute; inset: -22px; border-radius: 50%; border: 1.5px dashed ${({ $tone }) => ($tone === "orange" ? "rgba(240,109,6,.35)" : "rgba(14,93,55,.3)")}; z-index: 0; animation: spin 40s linear infinite reverse; }
+  .ph { position: absolute; inset: 18px; border-radius: 50%; overflow: hidden; z-index: 2; background: ${c.mint}; box-shadow: 0 30px 60px -30px rgba(5,67,30,.6); }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  &:hover .ph img { transform: scale(1.05); }
+  .bd { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 16px; background: #fff; border: 1px solid ${c.line};
+    font-weight: 800; font-size: 13.5px; color: ${c.ink}; box-shadow: 0 18px 36px -20px rgba(11,31,28,.45); white-space: nowrap; animation: bob 5s ease-in-out infinite; }
+  .bd i { display: inline-flex; width: 30px; height: 30px; border-radius: 10px; align-items: center; justify-content: center; color: #fff; font-style: normal;
+    background: ${({ $tone }) => ($tone === "orange" ? `linear-gradient(135deg, ${c.orange}, #FF9A4D)` : `linear-gradient(135deg, ${c.forest}, ${c.green})`)}; }
+  .bd.a { top: 14%; left: -8%; } .bd.b { bottom: 12%; right: -8%; animation-delay: -2.5s; }
+  @media (max-width: 520px) { .bd.a { left: -2%; } .bd.b { right: -2%; } .num { font-size: 84px; top: -26px; } .bd { font-size: 12px; padding: 8px 10px; } }
+`;
+const Story = styled.div<{ $tone: "orange" | "green" }>`
+  .role { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font-weight: 800; font-size: 13px;
+    background: ${({ $tone }) => ($tone === "orange" ? c.orangeSoft : c.mint)}; color: ${({ $tone }) => ($tone === "orange" ? "#B24E00" : c.forest)}; }
+  h2 { font-family: ${sans}; font-weight: 600; font-size: clamp(34px, 4.4vw, 50px); letter-spacing: -0.03em; line-height: 1.05; margin: 16px 0 22px; }
+  h2 span { background: linear-gradient(90deg, ${c.green}, ${c.orange}); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p { color: ${c.muted}; font-size: 17px; line-height: 1.8; margin: 0 0 14px; }
+  p:first-of-type::first-letter { float: left; font-family: ${sans}; font-weight: 700; font-size: 58px; line-height: .9; margin: 6px 10px 0 0;
+    color: ${({ $tone }) => ($tone === "orange" ? c.orange : c.green)}; }
+  ul { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  li { padding: 8px 14px; border-radius: 12px; background: #fff; border: 1px solid ${c.line}; font-weight: 700; font-size: 13.5px; color: ${c.ink}; transition: translate .2s ease, border-color .2s ease; }
+  li:hover { translate: 0 -2px; border-color: ${({ $tone }) => ($tone === "orange" ? c.orange : c.green)}; }
+`;
+const RStory = withReveal(Story);
+const RPortrait = withReveal(Portrait);
+
+/* numbers strip */
+const Numbers = styled.div`${wrap} margin: 10px auto 110px;
+  > div { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 28px; overflow: hidden; background: ${c.ink}; color: #fff; position: relative;
+    @media (max-width: 760px) { grid-template-columns: 1fr; } }
+  > div > div { padding: 34px 30px; position: relative; z-index: 1; border-right: 1px solid rgba(255,255,255,.08); @media (max-width: 760px) { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.08); } }
+  > div > div:last-child { border: 0; }
+  b { display: block; font-family: ${sans}; font-weight: 600; font-size: clamp(38px, 5vw, 54px); letter-spacing: -0.03em; line-height: 1;
+    background: linear-gradient(90deg, #fff, #FFC48F); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  span { display: block; margin-top: 10px; color: rgba(255,255,255,.7); font-weight: 700; }
+`;
+
+/* moving row of client logos */
+const Marquee = styled.div`
+  position: relative; overflow: hidden; padding: 6px 0; margin-top: 8px;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  .tr { display: flex; gap: 18px; width: max-content; animation: marquee 40s linear infinite; }
+  &:hover .tr { animation-play-state: paused; }
+  img { width: 74px; height: 74px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 4px #fff, 0 0 0 5px ${c.line}; }
+`;
+
+/* why we started */
+const Why = styled.div`${wrap}
+  > div { position: relative; overflow: hidden; border-radius: 32px; padding: 56px 52px; color: #fff;
+    background: radial-gradient(120% 140% at 100% 0%, rgba(240,109,6,.38), transparent 55%), linear-gradient(135deg, ${c.forest}, ${c.green});
+    @media (max-width: 760px) { padding: 38px 24px; } }
+  .q { position: absolute; right: 28px; top: 18px; color: rgba(255,255,255,.1); }
+  .rg { position: absolute; width: 380px; height: 380px; left: -140px; bottom: -220px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.14); }
+  h2 { font-family: ${sans}; font-weight: 600; font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.03em; line-height: 1.08; margin: 0 0 18px; max-width: 640px; position: relative; }
+  > div > p { margin: 0; color: rgba(255,255,255,.86); font-size: 18px; line-height: 1.8; max-width: 720px; position: relative; }
+  .vals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 36px; position: relative; @media (max-width: 860px) { grid-template-columns: 1fr; } }
+  .vals > div { padding: 22px; border-radius: 20px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(6px); transition: background .25s ease, translate .25s ease; }
+  .vals > div:hover { background: rgba(255,255,255,.14); translate: 0 -4px; }
+  .vals i { display: inline-flex; width: 40px; height: 40px; border-radius: 12px; align-items: center; justify-content: center; background: ${c.orange}; color: #fff; font-style: normal; margin-bottom: 14px; }
+  .vals b { display: block; font-family: ${sans}; font-weight: 600; font-size: 17px; margin-bottom: 6px; }
+  .vals span { color: rgba(255,255,255,.75); font-size: 15px; line-height: 1.6; }
+`;
+
+const Team = () => {
+  const { ref, seen } = useInView<HTMLDivElement>("0px 0px -10% 0px");
+  // Spread the five 355 branches out so the moving row does not show them all together.
+  const withImg = CLIENTS.filter((cl) => cl.img);
+  const branches = withImg.filter((cl) => cl.n.startsWith("355"));
+  const others = withImg.filter((cl) => !cl.n.startsWith("355"));
+  const logos = others.flatMap((cl, k) => (k % 2 === 1 && branches[(k - 1) / 2] ? [cl, branches[(k - 1) / 2]] : [cl]));
+  return (
+    <Section id="team" style={{ paddingTop: 70, overflow: "hidden" }}>
+      <Ring $c={c.orange} $s={300} $x="calc(100% - 120px)" $y="40%" $r={-18} />
+      <Ring $c={c.green} $s={340} $x="-160px" $y="8%" $r={22} />
       {FOUNDERS.map((f, i) => (
-        <RFounder key={f.n} i={i}>
-          <span className="ph"><img src={f.img} alt={f.n} width={360} height={360} /></span>
-          <h3>{f.n}</h3>
-          <span className="role">{f.r}</span>
-          {f.story.map((t) => <p key={t.slice(0, 20)}>{t}</p>)}
-        </RFounder>
+        <FRow key={f.n} $flip={i % 2 === 1}>
+          <RPortrait $tone={f.tone} i={0}>
+            <span className="num" aria-hidden="true">0{i + 1}</span>
+            <span className="dash" aria-hidden="true" />
+            <span className="orbit" aria-hidden="true" />
+            <span className="ph"><img src={f.img} alt={f.n} width={360} height={360} /></span>
+            <span className="bd a"><i>{f.badges[0].i}</i>{f.badges[0].t}</span>
+            <span className="bd b"><i>{f.badges[1].i}</i>{f.badges[1].t}</span>
+          </RPortrait>
+          <RStory $tone={f.tone} i={1}>
+            <span className="role">{f.tone === "orange" ? <Target size={15} /> : <Zap size={15} />}{f.r}</span>
+            <h2>{f.n.split(" ")[0]} <span>{f.n.split(" ").slice(1).join(" ")}</span></h2>
+            {f.story.map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
+            <ul>{f.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+          </RStory>
+        </FRow>
       ))}
-    </FounderGrid>
-    <Mission><div>
-      <h3>Why we started Lellall</h3>
-      <p>Running a restaurant, lounge or store on notebooks and memory is hard. Stock goes missing, sales are hard to count, and owners cannot see what is happening when they are away. We built Lellall to put all of it in one simple system, made for Nigerian businesses and the way they really work.</p>
-    </div></Mission>
-  </Section>
-);
+
+      <Numbers ref={ref}><div>
+        <div><b><CountUp to={CLIENTS.length} suffix="+" start={seen} ms={1400} /></b><span>businesses run on Lellall</span></div>
+        <div><b><CountUp to={25000} suffix="+" start={seen} ms={2000} /></b><span>orders processed, and counting</span></div>
+        <div><b>3</b><span>kinds of business: restaurants, lounges and stores</span></div>
+      </div></Numbers>
+
+      <Inner><Head><Pill>Trusted by</Pill><H2 style={{ marginTop: 18 }}>The businesses we <em>build for.</em></H2></Head></Inner>
+      <Marquee aria-label="Some of our clients">
+        <div className="tr">{[...logos, ...logos].map((cl, k) => <img key={k} src={cl.img} alt={k < logos.length ? cl.n : ""} aria-hidden={k >= logos.length} loading="lazy" />)}</div>
+      </Marquee>
+
+      <div style={{ height: 110 }} />
+      <Why><div>
+        <QuoteIcon className="q" size={150} aria-hidden="true" />
+        <span className="rg" aria-hidden="true" />
+        <Pill style={{ background: "rgba(255,255,255,.12)", borderColor: "rgba(255,255,255,.2)", color: "#fff" }}>Our why</Pill>
+        <h2 style={{ marginTop: 18 }}>Why we started Lellall</h2>
+        <p>Running a restaurant, lounge or store on notebooks and memory is hard. Stock goes missing, sales are hard to count, and owners cannot see what is happening when they are away. We built Lellall to put all of it in one simple system, made for Nigerian businesses and the way they really work.</p>
+        <div className="vals">
+          <div><i><Zap size={19} /></i><b>Simple at a busy counter</b><span>A new staff member can take an order on day one.</span></div>
+          <div><i><Receipt size={19} /></i><b>See every naira</b><span>Sales, stock and staff in one place, even from your phone.</span></div>
+          <div><i><MapPin size={19} /></i><b>Built for Nigeria</b><span>Made for how businesses here sell, pay and grow.</span></div>
+        </div>
+      </div></Why>
+    </Section>
+  );
+};
 
 const CompanyHome = ({ page = "home" }: { page?: "home" | "team" }) => {
   const onHome = page === "home";
@@ -909,10 +1034,16 @@ const CompanyHome = ({ page = "home" }: { page?: "home" | "team" }) => {
         <Hero id="top" ref={heroRef} style={{ paddingBottom: 40 }}>
           <Glow $c={c.orange} $s={520} $x="62%" $y="-120px" $o={0.24} />
           <Glow $c={c.green} $s={560} $x="-8%" $y="40px" $o={0.18} />
+          <Ring $c={c.orange} $s={300} $x="-90px" $y="160px" $r={-24} />
+          <Ring $c={c.green} $s={340} $x="calc(100% - 200px)" $y="60px" $r={28} />
           <HeroIn>
             <Pill><Users size={15} /> Our team</Pill>
             <H1 style={{ fontSize: "clamp(38px, 6vw, 72px)" }}>The people building <em style={{ fontStyle: "normal", background: `linear-gradient(90deg, ${c.green}, ${c.orange})`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>Lellall.</em></H1>
             <HeroLead>Lellall is built in Nigeria by two founders who want every restaurant, lounge and store to know its numbers, look after its stock and run smoothly, even when the owner is not there.</HeroLead>
+            <Faces>
+              <span className="st"><img src={pMustapha} alt="" /><img src={pYahya} alt="" /></span>
+              <span><b>Mustapha &amp; Yahya</b><small><MapPin size={13} /> Founders, Lellall · Nigeria</small></span>
+            </Faces>
           </HeroIn>
         </Hero>
       )}
