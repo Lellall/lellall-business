@@ -380,20 +380,11 @@ const ViewTour = ({ children, ...p }: any) => {
 };
 const PhoneWrap = styled.div`position: relative; z-index: 2; display: flex; justify-content: center; align-items: flex-start; @media (max-width: 960px) { order: 1; }`;
 const Halo = styled.span`position: absolute; inset: 30px -60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(240,109,6,.28), rgba(14,93,55,.16) 55%, transparent 75%); filter: blur(30px); z-index: 0; animation: breathe 6s ease-in-out infinite alternate;`;
-const PhoneBody = styled.div`
-  animation: bob 7s ease-in-out infinite; position: relative; z-index: 1; width: 300px; border-radius: 46px; background: ${c.ink}; padding: 10px; box-shadow: 0 60px 90px -40px rgba(5,67,30,.65), 0 0 0 2px #1f3a35 inset;
-  &::before { content: ""; position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 92px; height: 24px; border-radius: 99px; background: ${c.ink}; z-index: 3; }
+const HeroShot = styled.div`
+  position: relative; z-index: 1; width: 330px; animation: bob 7s ease-in-out infinite;
+  img { width: 100%; height: auto; display: block; }
+  @media (max-width: 400px) { width: 290px; }
 `;
-const PhoneScreen = styled.div`position: relative; height: 600px; border-radius: 37px; overflow: hidden; background: #F5F8F6; padding: 46px 16px 16px; display: flex; flex-direction: column; gap: 12px; text-align: left; font-size: 12.5px;`;
-const PHead = styled.div`display: flex; justify-content: space-between; align-items: center; small { color: ${c.muted}; display: block; } b { font-family: ${sans}; font-size: 17px; }`;
-const Avatar = styled.span`width: 36px; height: 36px; border-radius: 50%; background: ${c.forest}; color: #fff; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;`;
-const SaleCard = styled.div<{ $bg: string }>`background: ${({ $bg }) => $bg}; border-radius: 14px; padding: 12px 14px; small { color: ${c.muted}; font-weight: 700; display: block; margin-bottom: 4px; } b { font-family: ${sans}; font-size: 18px; } em { font-style: normal; font-weight: 800; font-size: 11px; color: ${c.green}; margin-left: 8px; }`;
-const Warn = styled.div`animation: pulseRing 2.4s ease-out infinite; background: ${c.orangeSoft}; border: 1px solid #FFCFA6; color: #8A3B00; border-radius: 14px; padding: 11px 13px; display: flex; gap: 10px; align-items: center; font-weight: 700; line-height: 1.4; svg { flex: none; }`;
-const QGrid = styled.div`display: grid; grid-template-columns: 1fr 1fr; gap: 10px;`;
-const Q = styled.div<{ $bg: string }>`background: ${({ $bg }) => $bg}; color: #fff; border-radius: 14px; padding: 13px; font-weight: 800; display: flex; flex-direction: column; gap: 14px; font-size: 12.5px;`;
-const PRow = styled.div`display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid ${c.line}; border-radius: 12px; padding: 10px 12px; b { display: block; font-size: 12.5px; } small { color: ${c.muted}; }`;
-const Sec = styled.h5`margin: 2px 0 -2px; font-family: ${sans}; font-weight: 600; font-size: 13.5px; color: ${c.forest};`;
-
 const Notif = styled.div<{ $show: boolean }>`
   position: absolute; top: 44px; left: 12px; right: 12px; z-index: 4; display: flex; gap: 10px; align-items: center; padding: 11px 13px; border-radius: 16px;
   background: rgba(11,31,28,.95); color: #fff; font-size: 12px; box-shadow: 0 18px 30px -12px rgba(0,0,0,.55);
@@ -404,7 +395,7 @@ const Notif = styled.div<{ $show: boolean }>`
 `;
 const notes = [["Table 7", "₦18,400"], ["Takeaway", "₦9,500"], ["Table 2", "₦31,200"]];
 const PhoneApp = () => {
-  const { ref, seen, on } = useInView<HTMLDivElement>("0px");
+  const { ref, on } = useInView<HTMLDivElement>("0px");
   const [show, setShow] = useState(false);
   const [k, setK] = useState(0);
   useEffect(() => {
@@ -417,23 +408,10 @@ const PhoneApp = () => {
   }, [on]);
   const n = notes[k % notes.length];
   return (
-    <PhoneBody ref={ref}>
-      <PhoneScreen>
-        <Notif $show={show} aria-hidden="true"><i><ShoppingCart size={15} /></i><div><b>New order · {n[0]}</b><small>{n[1]} · just now</small></div></Notif>
-        <PHead><div><small>Good morning</small><b>Dashboard</b></div><Avatar>L</Avatar></PHead>
-        <SaleCard $bg="#E0F7F2"><small>Weekly sales</small><b><CountUp to={7420000} prefix="₦" start={seen} ms={1900} /></b><em>+12%</em></SaleCard>
-        <SaleCard $bg="#FFF0E3"><small>Monthly sales</small><b><CountUp to={29860000} prefix="₦" start={seen} ms={2200} /></b></SaleCard>
-        <Warn><Package size={18} />2 items are running low on stock</Warn>
-        <Sec>Quick links</Sec>
-        <QGrid>
-          <Q $bg={c.forest}><ShoppingCart size={18} />Orders</Q>
-          <Q $bg={c.orange}><Receipt size={18} />Menu</Q>
-          <Q $bg={c.green}><Package size={18} />Inventory</Q>
-          <Q $bg={c.ink}><BarChart3 size={18} />Reports</Q>
-        </QGrid>
-        <PRow><div><b>Table 4</b><small>3 items · ₦26,338</small></div><Chip>Paid</Chip></PRow>
-      </PhoneScreen>
-    </PhoneBody>
+    <HeroShot ref={ref}>
+      <img src={aHome} alt="The Lellall app home screen with weekly, monthly and all-time sales" width={640} height={1256} />
+      <Notif $show={show} aria-hidden="true" style={{ top: "11%", left: "9%", right: "9%" }}><i><ShoppingCart size={15} /></i><div><b>New order · {n[0]}</b><small>{n[1]} · just now</small></div></Notif>
+    </HeroShot>
   );
 };
 
@@ -1202,15 +1180,15 @@ const CompanyHome = ({ page = "home" }: { page?: "home" | "team" }) => {
         <div style={{ position: "relative", zIndex: 2, marginTop: 60 }}>
           <ViewTour>
             <Side2>
-              <Call $top={120} $i={5}><div className="t"><b>Sales at a glance</b><span>Weekly and monthly sales the moment you open the app.</span></div><i className="l" /></Call>
-              <Call $top={285} $i={0}><div className="t"><b>Low-stock warnings</b><span>Know what to buy before you run out.</span></div><i className="l" /></Call>
-              <Call $top={500} $i={1}><div className="t"><b>Orders and payments</b><span>See what has been paid and what is still open.</span></div><i className="l" /></Call>
+              <Call $top={78} $i={5}><div className="t"><b>Export your sales</b><span>Download your sales in one tap, ready to share.</span></div><i className="l" /></Call>
+              <Call $top={200} $i={0}><div className="t"><b>Sales at a glance</b><span>Weekly, monthly and all-time sales the moment you open the app.</span></div><i className="l" /></Call>
+              <Call $top={445} $i={1}><div className="t"><b>Reservations and bookings</b><span>See your bookings next to your sales.</span></div><i className="l" /></Call>
             </Side2>
             <PhoneWrap><Halo /><PhoneApp /></PhoneWrap>
             <Side2 $right>
               <Call $right $top={40} $i={2}><div className="t"><b>Runs on POS devices</b><span>Use the Android app on your POS device, phone or tablet.</span></div><i className="l" /></Call>
-              <Call $right $top={390} $i={3}><div className="t"><b>Quick links</b><span>One tap to orders, menu, inventory and reports.</span></div><i className="l" /></Call>
-              <Call $right $top={520} $i={4}><div className="t"><b>Receipts that print</b><span>Print a clean receipt with your business details.</span></div><i className="l" /></Call>
+              <Call $right $top={362} $i={3}><div className="t"><b>Month-by-month revenue</b><span>See which months brought in the most.</span></div><i className="l" /></Call>
+              <Call $right $top={512} $i={4}><div className="t"><b>Everything one tap away</b><span>Home, menu, orders and settings at the bottom of the screen.</span></div><i className="l" /></Call>
             </Side2>
           </ViewTour>
         </div>
