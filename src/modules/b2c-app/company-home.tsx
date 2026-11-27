@@ -792,7 +792,6 @@ const FOUNDERS = [
     story: [
       "Yahya is the engineer behind everything Lellall runs on. A full-stack developer and product builder, Yahya designs and ships the whole platform end to end: the web app, the mobile app on Google Play, the POS devices on the counter and the servers that keep every branch in sync in real time.",
       "Hand Yahya a messy, real-world problem, like a lounge with members and bottle storage, a restaurant across several branches or a store printing receipts all day, and it comes back as a clean, fast screen a new staff member can use on day one. Reports that load on a weak connection. Receipts that print right the first time. Software that keeps going when the business is at its busiest.",
-      "If it runs on Lellall, Yahya built it.",
     ],
   },
 ];
@@ -838,7 +837,6 @@ const Story = styled.div<{ $tone: "orange" | "green" }>`
   p { color: ${c.muted}; font-size: 17px; line-height: 1.8; margin: 0 0 14px; }
   p:first-of-type::first-letter { float: left; font-family: ${sans}; font-weight: 700; font-size: 58px; line-height: .9; margin: 6px 10px 0 0;
     color: ${({ $tone }) => ($tone === "orange" ? c.orange : c.green)}; }
-  p.punch { color: ${c.ink}; font-family: ${sans}; font-weight: 600; font-size: 21px; letter-spacing: -0.01em; margin-top: 6px; }
   ul { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
   li { padding: 8px 14px; border-radius: 12px; background: #fff; border: 1px solid ${c.line}; font-weight: 700; font-size: 13.5px; color: ${c.ink}; transition: translate .2s ease, border-color .2s ease; }
   li:hover { translate: 0 -2px; border-color: ${({ $tone }) => ($tone === "orange" ? c.orange : c.green)}; }
@@ -906,7 +904,7 @@ const Team = () => {
           <RStory $tone={f.tone} i={1}>
             <span className="role">{f.tone === "orange" ? <Target size={15} /> : <Zap size={15} />}{f.r}</span>
             <h2>{f.n.split(" ")[0]} <span>{f.n.split(" ").slice(1).join(" ")}</span></h2>
-            {f.story.map((t) => <p key={t.slice(0, 24)} className={t.length < 60 ? "punch" : undefined}>{t}</p>)}
+            {f.story.map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
             <ul>{f.tags.map((t) => <li key={t}>{t}</li>)}</ul>
           </RStory>
         </FRow>
