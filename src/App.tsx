@@ -201,6 +201,7 @@ const App = () => {
                     </>
                   }
                 />
+                <Route path="/team" element={<CompanyHome page="team" />} />
                 <Route
                   path="/privacy-policy"
                   element={
